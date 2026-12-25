@@ -36,9 +36,9 @@ with st.container(key="kopf"):
     st.title("📏 Schranken: wann ist FFD bewiesen optimal?")
 st.markdown(
     """
-**FFD** (First Fit Decreasing: die größten Pakete zuerst, jedes in den ersten Container, in den es passt) ist schnell, aber ist es auch **optimal**? Beweisen lässt sich das mit **unteren Schranken**: Braucht FFD genau so viele Container, wie eine Schranke verlangt, kann es keiner besser. Liegt FFD darüber, ist der Fall **offen**, und erst das exakte Optimum zeigt, woran es liegt: an zu schwachen Schranken oder daran, dass FFD wirklich einen Container zu viel braucht.
+**FFD** (First Fit Decreasing: die größten Pakete zuerst, jedes in den ersten Container, in den es passt) ist schnell, aber ist es auch **optimal**? Beweisen lässt sich das mit **unteren Schranken**: Braucht FFD genau so viele Container, wie eine Schranke verlangt, kann es keiner besser. Liegt FFD darüber, ist der Fall **offen**, und erst das exakte Optimum zeigt, woran es liegt: an zu schwachen Schranken, daran, dass FFD mehr Container braucht als nötig, oder an beidem.
 
-Weiter unten: der Abschnitt **🔬 Experiment**, **🚧 Wo die Annahmen enden**, der Expander **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander **📐 Mathematische Formulierung**.
+Wer die Frage zuerst ohne Fachbegriffe verstehen will, öffnet „💬 In einfachen Worten“. Weiter unten: der Abschnitt **🔬 Experiment**, **🚧 Wo die Annahmen enden**, der Expander **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander **📐 Mathematische Formulierung**.
 """
 )
 
@@ -46,7 +46,7 @@ Weiter unten: der Abschnitt **🔬 Experiment**, **🚧 Wo die Annahmen enden**,
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Gegeben sind Pakete mit ganzzahligen Größen und Container gleicher Größe. Die Packregel FFD legt die größten Pakete zuerst jeweils in den ersten Container mit genug Platz. Gesucht ist die Antwort auf die Frage, ob ein Plan mit weniger Containern möglich wäre. Zwei untere Schranken helfen dabei: Die eine teilt die Gesamtmenge durch die Containergröße und rundet auf, die schärfere zählt Pakete über der halben Containergröße einzeln. Erreicht die Packung eine Schranke, ist sie bewiesen optimal. Liegt sie darüber, bleibt der Fall offen, und das hat zwei Gründe: Entweder sind die Schranken zu schwach, oder die Regel verliert tatsächlich Container. Handbeispiele zeigen je einen Ausgang, ein Raster aus erfundenen Zufallsinstanzen misst, wie sich die Fälle verteilen.
+Gegeben sind Pakete mit ganzzahligen Größen und Container gleicher Größe. Die Packregel FFD legt die größten Pakete zuerst jeweils in den ersten Container mit genug Platz. Gesucht ist die Antwort auf die Frage, ob ein Plan mit weniger Containern möglich wäre. Zwei untere Schranken helfen dabei: Die eine teilt die Gesamtmenge durch die Containergröße und rundet auf, die schärfere zählt Pakete über der halben Containergröße einzeln. Erreicht die Packung eine Schranke, ist sie bewiesen optimal. Liegt sie darüber, bleibt der Fall offen, und dafür gibt es zwei Gründe, die auch zusammen auftreten können: Die Schranken sind zu schwach, oder die Regel verliert tatsächlich Container. Handbeispiele zeigen je einen Ausgang, ein Raster aus erfundenen Zufallsinstanzen misst, wie sich die Fälle verteilen.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/packen-schranke-erklaert.html)
         """
@@ -57,9 +57,9 @@ with st.expander("So funktioniert der Beweis über Schranken", expanded=True):
     st.markdown(
         """
 1. **FFD packt:** Pakete der Größe nach absteigend, jedes in den ersten Container mit genug Platz. Das ergibt eine Containerzahl.
-2. **Schranken:** Die Volumenschranke **L1** teilt die Summe aller Größen durch die Kapazität und rundet auf. Die Schranke **L2** ist stärker bei großen Paketen: Jedes Paket über der halben Kapazität braucht einen eigenen Container, und die kleineren füllen nur deren Restplatz.
+2. **Schranken:** Die Volumenschranke **L1** teilt die Summe aller Größen durch die Kapazität und rundet auf. Die Schranke **L2** ist stärker bei großen Paketen: Jedes Paket über der halben Kapazität braucht einen eigenen Container, die kleineren füllen deren Restplatz, und was dort nicht passt, braucht zusätzliche Container.
 3. **Vergleich:** Ist FFD gleich L1 oder gleich L2, ist FFD **bewiesen optimal**. Liegt FFD darüber, ist der Fall **offen**.
-4. **Exaktes Optimum:** Es entscheidet bei offenen Fällen, ob die Schranken zu schwach waren oder FFD wirklich verliert. Diese Demo rechnet es live bis 12 Pakete.
+4. **Exaktes Optimum:** Es entscheidet bei offenen Fällen, ob FFD trotzdem optimal ist (dann waren die Schranken zu schwach) oder ob FFD verliert. Diese Demo rechnet es live bis 12 Pakete.
         """
     )
 
@@ -115,7 +115,7 @@ st.markdown("---")
 st.subheader("🔬 Experiment: Woran liegt es, wenn der Beweis offen bleibt?")
 st.caption(
     f"Gemessen an je {C.INSTANZEN} festen Zufallsinstanzen pro Zelle, Kapazität {C.MESS_CAP}, Paketgrößen gleichverteilt im gewählten Bereich. Das Optimum kommt bei "
-    f"12 Paketen aus der Teilmengen-DP, bei 20 und 30 aus einem ganzzahligen Programm mit {C.ILP_ZEITLIMIT:.0f} Sekunden Zeitlimit je Instanz. Die Zahlen sind vorberechnet (`generate_precomputed.py`)."
+    f"12 Paketen aus der Teilmengen-DP, bei 20 und 30 aus einem ganzzahligen Programm mit {C.ILP_ZEITLIMIT:.0f} Sekunden Zeitlimit je Aufruf. Die Zahlen sind vorberechnet (`generate_precomputed.py`)."
 )
 e1, e2 = st.columns(2)
 exp_v = e1.selectbox("Größen der Pakete", list(range(len(C.VERTEILUNGEN))), index=0, format_func=lambda i: C.VERTEILUNGEN[i][1], key="exp_verteilung")
@@ -144,8 +144,8 @@ st.markdown(
 |---|---|---|
 | **Verglichen wird nur FFD** | Für andere Verfahren (etwa First Fit ohne Sortieren) gelten diese Zahlen nicht; die Demo hat sie dafür nicht gemessen. | Stück 1 dieser Reihe |
 | **Die Schranken sind L1 und L2** | Stärkere Schranken (etwa die LP-Schranke) beweisen mehr Fälle; wie viele, misst diese Demo nicht. | spätere Stücke dieser Reihe |
-| **Das Optimum ist bekannt** | Live rechnet die Demo es bis 12 Pakete. Bei 20 und 30 Paketen bleiben Instanzen nicht entschieden, bei 30 sind es viele; die Aussagen dort sind schwach. | - |
-| **Die Pakete sind zufällig und gleichverteilt** | Gezielt gebaute Instanzen (etwa solche, in denen genau drei Pakete in einen Container passen) verhalten sich anders; die Demo zeigt sie nicht. | spätere Stücke dieser Reihe |
+| **Das Optimum ist bekannt** | Live rechnet die Demo es bis 12 Pakete. Bei 20 und 30 Paketen bleiben Instanzen nicht entschieden, bei 30 Paketen sind es 29 von 300 (je Zelle 9 oder 10 von 100), die Aussagen dort sind schwach. | - |
+| **Die Pakete sind zufällig und gleichverteilt** | Gezielt gebaute Instanzen (etwa solche, in denen genau drei Pakete in einen Container passen) können sich anders verhalten; die Demo zeigt sie nicht. | spätere Stücke dieser Reihe |
 """
 )
 
@@ -177,29 +177,17 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** *Gegeben:* Pakete mit ganzzahligen Größen und Container einer festen Kapazität. *Gesucht:* die kleinste Zahl von Containern, in die alle Pakete passen, und ein Beweis, dass FFD sie erreicht.
-
-| Symbol | Bedeutung |
-|---|---|
-| $n$ | Zahl der Pakete |
-| $s_i$ | Größe von Paket $i$, $1 \le s_i \le C$ |
-| $C$ | Kapazität eines Containers |
-| $\mathrm{FFD}$ | Containerzahl von First Fit Decreasing |
-| $\mathrm{OPT}$ | kleinste mögliche Zahl von Containern |
-| $L_1$, $L_2$ | untere Schranken für $\mathrm{OPT}$ |
-| $\alpha$ | Schwelle in der Rechnung von $L_2$ |
-
 **Entscheidungsregel.** Es gilt $L_1 \le L_2 \le \mathrm{OPT} \le \mathrm{FFD}$. Ist $\mathrm{FFD} = L_1$ oder $\mathrm{FFD} = L_2$, folgt $\mathrm{FFD} = \mathrm{OPT}$: bewiesen. Ist $\mathrm{FFD} > L_2$, entscheiden die Schranken nicht, ob FFD optimal ist; dann gilt entweder $\mathrm{OPT} = \mathrm{FFD}$ (die Schranken sind zu schwach) oder $\mathrm{OPT} < \mathrm{FFD}$ (FFD verliert).
 
 **Volumenschranke.** $L_1 = \left\lceil \tfrac{1}{C} \sum_i s_i \right\rceil$.
 
-**Schranke $L_2$.** Für $\alpha \ge 0$ sei $J_1 = \{ s_i > C - \alpha \}$, $J_2 = \{ C - \alpha \ge s_i > C/2 \}$, $J_3 = \{ C/2 \ge s_i \ge \alpha \}$. Pakete aus $J_1 \cup J_2$ brauchen je einen eigenen Container, und die Pakete aus $J_3$ füllen zuerst den freien Platz der $J_2$-Container:
+**Schranke $L_2$.** Für jede ganze Zahl $\alpha$ mit $0 \le \alpha \le C/2$ sei $J_1 = \{ s_i > C - \alpha \}$, $J_2 = \{ C - \alpha \ge s_i > C/2 \}$, $J_3 = \{ C/2 \ge s_i \ge \alpha \}$. Pakete aus $J_1 \cup J_2$ brauchen je einen eigenen Container, und die Pakete aus $J_3$ füllen zuerst den freien Platz der $J_2$-Container:
 $$L(\alpha) = |J_1| + |J_2| + \max\!\left(0, \left\lceil \frac{\sum_{J_3} s_i - (|J_2|\,C - \sum_{J_2} s_i)}{C} \right\rceil\right), \qquad L_2 = \max\bigl(L_1, \max_\alpha L(\alpha)\bigr).$$
 Es genügt $\alpha \in \{0\} \cup \{ s_i : s_i \le C/2 \}$.
 
 **Exaktes Optimum.** Bis 12 Pakete per Teilmengen-DP: Für eine Menge $M$ sei $f(M) = (b, \ell)$ das lexikographisch kleinste Paar aus Containerzahl und Füllung des letzten Containers; $\mathrm{OPT} = b$ von $f(\{1,\dots,n\})$. Bei 20 und 30 Paketen ein ganzzahliges Programm: Binärvariablen $x_{ij} \in \{0,1\}$ (Paket $i$ in Container $j$), Nebenbedingungen $\sum_j x_{ij} = 1$ und $\sum_i s_i x_{ij} \le C$; $\mathrm{OPT}$ ist das kleinste $m$ mit zulässiger Lösung für $j = 1,\dots,m$, gesucht von $m = \mathrm{FFD} - 1$ abwärts bis $L_2$.
 
-**Literatur (aus Suchtreffern, Originale nicht gelesen).** Die Schranke $L_2$ geht auf Martello und Toth zurück (Knapsack Problems, Wiley 1990, Kapitel 8). Die hier benutzte Form ist aus dem Gedächtnis aufgeschrieben und wird gegen die Rechnung über alle ganzzahligen $\alpha$ und gegen das exakte Optimum getestet ($L_2 \le \mathrm{OPT}$).
+**Literatur.** Die Schranke $L_2$ stammt von Martello und Toth; Definition und Beweis hier nach ihrem Buch *Knapsack Problems* (Wiley 1990), Abschnitt 8.3.2: Satz 8.3 (für ganzzahliges $\alpha$ von 0 bis $C/2$ ist $L(\alpha)$ eine untere Schranke), Korollar 8.3 ($L_2$ ist das größte $L(\alpha)$) und Satz 8.4 (es genügen die vorkommenden Paketgrößen bis $C/2$). Die Tests vergleichen die Rechnung der Demo zusätzlich mit der über alle ganzzahligen $\alpha$ bis $C/2$ und mit dem exakten Optimum ($L_2 \le \mathrm{OPT}$).
         """
     )
 

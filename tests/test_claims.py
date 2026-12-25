@@ -126,7 +126,7 @@ def test_nicht_entschiedene_instanzen():
 
 
 def test_zweiter_satz_instanzen_belegt_die_instabilitaet_bei_12_paketen():
-    """Seeds 100 bis 199 derselben Zellen (README, Ehrliche Grenzen): mittel offen 13, davon 6 nicht optimal; groß offen 12, davon 10 optimal und 2 nicht optimal."""
+    """Instanznummern 100 bis 199 derselben Zellen (README, Ehrliche Grenzen): mittel offen 13, davon 6 nicht optimal; groß offen 12, davon 10 optimal und 2 nicht optimal."""
     ni = C.MESS_N.index(12)
 
     def block(d):

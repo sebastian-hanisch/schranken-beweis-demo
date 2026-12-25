@@ -69,4 +69,4 @@ def test_standardansicht_zeigt_das_erwartete_verdikt():
 
 def test_expander_stehen_unter_ihren_namen():
     labels = [e.label for e in _fresh_app().expander]
-    assert "📐 Mathematische Formulierung" in labels and "⚠️ Annahmen, Grenzen und bekannte Probleme" in labels and "Wie die Schranke L2 hier rechnet" in labels
+    assert "💬 In einfachen Worten" in labels and "📐 Mathematische Formulierung" in labels and "⚠️ Annahmen, Grenzen und bekannte Probleme" in labels and "Wie die Schranke L2 hier rechnet" in labels
