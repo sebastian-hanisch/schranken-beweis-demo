@@ -1,7 +1,6 @@
 # Schranken: wann ist FFD bewiesen optimal? – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-schranken-beweis-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-schranken-beweis-demo.streamlit.app/)**
 
 Zweites Stück der Konzepte-Reihe **„Packen: Reihenfolge und Platzierungsregel“** für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Das erste Stück ([sortieren-einsetzen-demo](https://sebastianhanisch-sortieren-einsetzen-demo.streamlit.app/)) zeigt, dass die Reihenfolge der Pakete die Containerzahl stärker verändert als die Wahl zwischen First Fit und Best Fit, und misst, wie oft FFD (First Fit, größte zuerst) die Schranken trifft. Dieses Stück fragt, was ein Verfehlen der Schranken bedeutet.
 
